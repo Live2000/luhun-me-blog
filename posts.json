@@ -4,5 +4,11 @@
     "title": "Hello World",
     "file": "posts/hello-world.html",
     "summary": "博客的第一篇文章。"
+  },
+  {
+    "date": "2026-12-12",
+    "title": "一张纸",
+    "file": "posts/2026-12-12-一张纸.html",
+    "summary": "六七年了，不知道那个尾盘的房产证办完了没有。"
   }
 ]
