@@ -247,8 +247,19 @@ code {
 
 /* ---------- 文章页 ---------- */
 
+/* 文章卡片：与首页时间线卡片同款、同位置、同宽度 */
+.post-card {
+  position: relative;
+  margin-left: 39px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+}
+
 .post-header {
-  padding: 60px 0 36px;
+  padding: 0 0 28px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -296,7 +307,7 @@ code {
 }
 
 .post-content {
-  padding: 36px 0 64px;
+  padding: 28px 0 8px;
   font-size: 1.0625rem;      /* 17px */
   line-height: 1.95;
   letter-spacing: 0.02em;
@@ -382,8 +393,8 @@ code {
 /* ---------- 评论预留区 ---------- */
 
 .comments {
-  margin-top: 56px;
-  padding-top: 32px;
+  margin-top: 48px;
+  padding-top: 28px;
   border-top: 1px dashed var(--border);
 }
 
@@ -397,5 +408,6 @@ code {
   .entry { display: flex; flex-direction: column; gap: 0; }
   .entry-date { align-self: flex-start; }
   .year-group { padding-left: 22px; }
+  .post-card { margin-left: 31px; }
   .entry::before { left: -29px; }
 }

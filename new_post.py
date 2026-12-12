@@ -44,20 +44,22 @@ def build_html(title, today, summary):
 </head>
 <body>
   <div class="container">
-    <header class="post-header">
-      <a class="back-link" href="../">← 返回首页</a>
-      <h1>{title}</h1>
-      <p class="post-date">{today}</p>
-    </header>
+    <article class="post-card">
+      <header class="post-header">
+        <a class="back-link" href="../">← 返回首页</a>
+        <h1>{title}</h1>
+        <p class="post-date">{today}</p>
+      </header>
 
-    <main class="post-content">
-{summary_html}      <!-- 在这里写正文：直接用 <p>、<h2>、<ul> 等 HTML 标签 -->
-      <p>开始写吧。</p>
-    </main>
+      <main class="post-content">
+{summary_html}        <!-- 在这里写正文：直接用 <p>、<h2>、<ul> 等 HTML 标签 -->
+        <p>开始写吧。</p>
+      </main>
 
-    <div class="comments" id="comments">
-      <!-- 评论预留区：以后接 Twikoo 时启用 -->
-    </div>
+      <div class="comments" id="comments">
+        <!-- 评论预留区：以后接 Twikoo 时启用 -->
+      </div>
+    </article>
 
     <footer class="site-footer">
       <span>© {today[:4]} My Blog</span>
