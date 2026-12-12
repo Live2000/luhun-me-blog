@@ -57,8 +57,10 @@
 
     return '<article class="entry">' +
       '<a class="entry-link" href="./' + href + '">' +
-        '<time class="entry-date">' + date + '</time>' +
-        '<h3 class="entry-title">' + title + '</h3>' +
+        '<div class="entry-head">' +
+          '<h3 class="entry-title">' + title + '</h3>' +
+          '<time class="entry-date">' + date + '</time>' +
+        '</div>' +
         summary +
         '<p class="preview" data-file="' + href + '"></p>' +
       '</a>' +

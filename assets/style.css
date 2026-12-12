@@ -11,6 +11,7 @@
   --shadow: 0 1px 2px rgba(33, 30, 25, .04), 0 10px 24px rgba(33, 30, 25, .05);
   --shadow-hover: 0 4px 12px rgba(180, 83, 9, .10), 0 18px 40px rgba(33, 30, 25, .08);
   --max: 1120px;
+  --measure: 700px;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
   --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC",
@@ -85,33 +86,45 @@ select:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  padding: 22px 0 18px;
+  gap: 24px;
+  padding: 18px 0 14px;
   border-bottom: 1px solid var(--border);
 }
 
 .brand {
   display: inline-flex;
-  align-items: center;
-  gap: 9px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
   min-width: 0;
   color: var(--fg);
   text-decoration: none;
 }
 
 .brand-name {
-  font-family: var(--serif);
-  font-size: 2.65rem;
+  font-family: var(--sans);
+  font-size: 2.35rem;
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.06em;
 }
 
-.brand-mark {
-  flex-shrink: 0;
-  width: 6px;
-  height: 30px;
-  border-radius: 3px;
+.brand-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.brand-tagline::before {
+  content: "";
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
   background: var(--accent);
 }
 
@@ -255,16 +268,27 @@ main {
 
 .entry:hover .entry-title { color: var(--accent); }
 
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .entry-date {
+  flex-shrink: 0;
   color: var(--accent);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .entry-title {
-  margin: 8px 0 0;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   color: var(--fg);
   font-family: var(--serif);
   font-size: 1.45rem;
@@ -275,17 +299,17 @@ main {
 }
 
 .summary {
-  margin: 10px 0 0;
+  margin: 9px 0 0;
   color: var(--fg);
-  font-size: 0.94rem;
-  line-height: 1.7;
+  font-size: 0.95rem;
+  line-height: 1.72;
 }
 
 .preview {
-  margin: 10px 0 0;
+  margin: 9px 0 0;
   color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.75;
+  font-size: 0.90rem;
+  line-height: 1.8;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -359,31 +383,30 @@ main {
 }
 
 .post-header h1 {
-  max-width: 720px;
+  max-width: var(--measure);
   margin: 0;
   font-family: var(--serif);
-  font-size: 2.2rem;
+  font-size: 2.3rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.03em;
 }
 
 .post-content {
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.95;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.01em;
   color: var(--fg);
-  text-align: justify;
-  text-justify: inter-ideograph;
+  text-align: left;
 }
 
 .post-content > p {
-  max-width: 720px;
-  margin: 0 0 28px;
+  max-width: var(--measure);
+  margin: 0 0 1.6em;
 }
 
 .post-content h2 {
-  max-width: 720px;
+  max-width: var(--measure);
   margin: 42px 0 16px;
   padding-left: 14px;
   border-left: 3px solid var(--accent);
@@ -394,29 +417,29 @@ main {
 }
 
 .post-content h3 {
-  max-width: 720px;
+  max-width: var(--measure);
   margin: 28px 0 10px;
   font-size: 1.12rem;
 }
 
 .post-content .post-summary {
-  max-width: 720px;
+  max-width: var(--measure);
   margin: 0 0 34px;
   padding: 16px 20px;
   background: var(--accent-soft);
   border-left: 3px solid var(--accent);
   border-radius: 0 10px 10px 0;
   color: var(--muted);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-style: normal;
-  line-height: 1.8;
+  line-height: 1.85;
   letter-spacing: 0.01em;
   text-align: left;
 }
 
 .post-content ul,
 .post-content ol {
-  max-width: 720px;
+  max-width: var(--measure);
   margin: 0 0 24px;
   padding-left: 24px;
 }
@@ -430,7 +453,7 @@ main {
 }
 
 .post-content blockquote {
-  max-width: 720px;
+  max-width: var(--measure);
   margin: 0 0 26px;
   padding: 14px 18px;
   border-left: 3px solid var(--accent);
@@ -440,7 +463,7 @@ main {
 }
 
 .post-content pre {
-  max-width: 720px;
+  max-width: var(--measure);
   margin: 0 0 26px;
   padding: 16px;
   background: var(--surface-2);
@@ -454,7 +477,7 @@ main {
 }
 
 .post-content hr {
-  max-width: 720px;
+  max-width: var(--measure);
   margin: 40px 0;
   border: 0;
   border-top: 1px solid var(--border);
@@ -509,12 +532,20 @@ code {
     padding: 14px 0 12px;
   }
 
-  .brand-name { font-size: 2.1rem; }
-
-  .brand-mark {
-    width: 5px;
-    height: 24px;
+  .brand {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
   }
+
+  .brand-name { font-size: 2rem; }
+
+  .brand-tagline {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-tagline::before { width: 10px; }
 
   .topnav {
     width: 100%;
@@ -540,6 +571,10 @@ code {
 
   .entry-link { padding: 18px 18px 16px; }
 
+  .entry-head { gap: 8px; }
+
+  .entry-date { font-size: 0.68rem; }
+
   .entry-title { font-size: 1.30rem; }
 
   .month-title { font-size: 1.20rem; }
@@ -554,7 +589,7 @@ code {
   .post-header h1 { font-size: 1.85rem; }
 
   .post-content {
-    font-size: 1.02rem;
+    font-size: 1.0625rem;
     line-height: 1.9;
   }
 }

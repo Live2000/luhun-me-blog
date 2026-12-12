@@ -64,7 +64,7 @@ def build_html(title, today, summary):
     <header class="topbar">
       <a class="brand" href="../">
         <span class="brand-name">午后</span>
-        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-tagline">一些记录和思考</span>
       </a>
     </header>
 
