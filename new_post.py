@@ -38,7 +38,7 @@ def build_html(title, today, summary):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} - My Blog</title>
+  <title>{title} - 午后 My Blog</title>
   <meta name="description" content="{summary or title}">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -62,7 +62,7 @@ def build_html(title, today, summary):
     </article>
 
     <footer class="site-footer">
-      <span>© {today[:4]} My Blog</span>
+      <span>© {today[:4]} 午后 My Blog</span>
     </footer>
   </div>
 </body>

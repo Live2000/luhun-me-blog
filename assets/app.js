@@ -25,14 +25,20 @@
     });
 
     var html = '';
-    var currentYear = null;
+    var currentPeriod = null;
 
     posts.forEach(function (post) {
-      var year = String(post.date || '').slice(0, 4) || '未分类';
-      if (year !== currentYear) {
-        if (currentYear !== null) html += '</div>';
-        currentYear = year;
-        html += '<h2 class="year">' + escapeHtml(year) + '</h2><div class="year-group">';
+      var rawDate = String(post.date || '');
+      var year = rawDate.slice(0, 4);
+      var month = rawDate.slice(5, 7);
+      var period = year && month ? year + '-' + month : '未分类';
+      if (period !== currentPeriod) {
+        if (currentPeriod !== null) html += '</div>';
+        currentPeriod = period;
+        var label = year && month
+          ? Number(year) + ' 年 ' + Number(month) + ' 月'
+          : '未分类';
+        html += '<h2 class="year">' + escapeHtml(label) + '</h2><div class="year-group">';
       }
 
       var title = escapeHtml(post.title || '无标题');
@@ -51,7 +57,7 @@
         '</article>';
     });
 
-    if (currentYear !== null) html += '</div>';
+    if (currentPeriod !== null) html += '</div>';
     TIMELINE.innerHTML = html;
     loadPreviews();
   }
