@@ -18,8 +18,10 @@
       return;
     }
 
+    posts.forEach(function (post, i) { post._order = i; });
     posts.sort(function (a, b) {
-      return String(b.date || '').localeCompare(String(a.date || ''));
+      var byDate = String(b.date || '').localeCompare(String(a.date || ''));
+      return byDate !== 0 ? byDate : b._order - a._order;
     });
 
     var html = '';
