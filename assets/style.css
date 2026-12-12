@@ -198,14 +198,12 @@ main {
 }
 
 .entry-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
+  margin: 0;
 }
 
 .entry-date {
-  flex-shrink: 0;
+  display: inline-block;
+  margin-left: 12px;
   color: var(--muted);
   font-family: var(--sans);
   font-size: 0.75rem;
@@ -217,8 +215,7 @@ main {
 }
 
 .entry-title {
-  flex: 1;
-  min-width: 0;
+  display: inline;
   margin: 0;
   color: var(--fg);
   font-family: var(--serif);
@@ -226,7 +223,6 @@ main {
   font-weight: 700;
   line-height: 1.45;
   letter-spacing: 0;
-  text-wrap: balance;
 }
 
 .summary {
@@ -475,8 +471,6 @@ code {
   .month-title { font-size: 1.0625rem; }
 
   .entry-link { padding: 32px 0 24px; }
-
-  .entry-head { gap: 14px; }
 
   .entry-title { font-size: 1.3125rem; }
 
