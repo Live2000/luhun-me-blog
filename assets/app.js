@@ -3,6 +3,11 @@
 
   var TIMELINE = document.getElementById('timeline');
   var YEAR_SPAN = document.getElementById('year');
+  var MONTH_FILTER = document.getElementById('month-filter');
+  var ALL_POSTS_LINK = document.getElementById('all-posts');
+
+  var ALL_POSTS = [];
+  var activeMonth = '';
 
   if (YEAR_SPAN) YEAR_SPAN.textContent = new Date().getFullYear();
 
@@ -12,14 +17,57 @@
     });
   }
 
+  function updateNavState() {
+    if (!ALL_POSTS_LINK) return;
+    if (activeMonth) {
+      ALL_POSTS_LINK.classList.remove('is-active');
+    } else {
+      ALL_POSTS_LINK.classList.add('is-active');
+    }
+  }
+
+  function buildMonthOptions(posts) {
+    if (!MONTH_FILTER) return;
+
+    var seen = {};
+    var months = [];
+
+    posts.forEach(function (post) {
+      var month = String(post.date || '').slice(0, 7);
+      if (!/^\d{4}-\d{2}$/.test(month) || seen[month]) return;
+      seen[month] = true;
+      months.push(month);
+    });
+
+    months.sort().reverse();
+
+    months.forEach(function (month) {
+      var option = document.createElement('option');
+      option.value = month;
+      option.textContent = Number(month.slice(0, 4)) + ' 年 ' + Number(month.slice(5, 7)) + ' 月';
+      MONTH_FILTER.appendChild(option);
+    });
+  }
+
   function render(posts) {
     if (!Array.isArray(posts) || posts.length === 0) {
       TIMELINE.innerHTML = '<p class="empty">还没有文章。</p>';
       return;
     }
 
-    posts.forEach(function (post, i) { post._order = i; });
-    posts.sort(function (a, b) {
+    var visible = activeMonth
+      ? posts.filter(function (post) {
+          return String(post.date || '').slice(0, 7) === activeMonth;
+        })
+      : posts.slice();
+
+    if (visible.length === 0) {
+      TIMELINE.innerHTML = '<p class="empty">这个月份还没有文章。</p>';
+      return;
+    }
+
+    visible.forEach(function (post, i) { post._order = i; });
+    visible.sort(function (a, b) {
       var byDate = String(b.date || '').localeCompare(String(a.date || ''));
       return byDate !== 0 ? byDate : b._order - a._order;
     });
@@ -27,7 +75,7 @@
     var html = '';
     var currentPeriod = null;
 
-    posts.forEach(function (post) {
+    visible.forEach(function (post) {
       var rawDate = String(post.date || '');
       var year = rawDate.slice(0, 4);
       var month = rawDate.slice(5, 7);
@@ -82,12 +130,34 @@
     });
   }
 
+  if (MONTH_FILTER) {
+    MONTH_FILTER.addEventListener('change', function () {
+      activeMonth = MONTH_FILTER.value;
+      updateNavState();
+      render(ALL_POSTS);
+    });
+  }
+
+  if (ALL_POSTS_LINK) {
+    ALL_POSTS_LINK.addEventListener('click', function () {
+      if (MONTH_FILTER) MONTH_FILTER.value = '';
+      activeMonth = '';
+      updateNavState();
+      render(ALL_POSTS);
+    });
+  }
+
   fetch('./posts.json')
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     })
-    .then(render)
+    .then(function (posts) {
+      ALL_POSTS = posts;
+      buildMonthOptions(posts);
+      updateNavState();
+      render(posts);
+    })
     .catch(function (err) {
       TIMELINE.innerHTML =
         '<p class="empty">文章列表加载失败。如果你是用浏览器直接打开 index.html，' +
