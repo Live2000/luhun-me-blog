@@ -63,7 +63,10 @@ def build_html(title, today, summary):
   <div class="container">
     <header class="topbar">
       <a class="brand" href="../">
-        <span class="brand-name">午后</span>
+        <span class="brand-title">
+          <span class="brand-name">午后</span>
+          <span class="brand-latin">p.m.</span>
+        </span>
         <span class="brand-tagline">一些记录和思考</span>
       </a>
     </header>

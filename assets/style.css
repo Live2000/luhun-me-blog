@@ -101,12 +101,27 @@ select:focus-visible {
   text-decoration: none;
 }
 
+.brand-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
 .brand-name {
   font-family: var(--sans);
   font-size: 2.35rem;
   font-weight: 800;
   line-height: 0.95;
   letter-spacing: -0.06em;
+}
+
+.brand-latin {
+  color: var(--muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.72rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 
 .brand-tagline {
@@ -539,6 +554,8 @@ code {
   }
 
   .brand-name { font-size: 2rem; }
+
+  .brand-latin { font-size: 0.66rem; }
 
   .brand-tagline {
     font-size: 0.62rem;
