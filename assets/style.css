@@ -8,7 +8,7 @@
   --accent-soft: #eef0ff;
   --accent-2: #0ea5b7;
   --code-bg: #f1f3f8;
-  --max: 760px;
+  --max: 920px;
   --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .04);
   --shadow-hover: 0 6px 16px rgba(79, 70, 229, .10), 0 18px 36px rgba(16, 24, 40, .06);
 }
@@ -64,13 +64,13 @@ body::before {
 /* ---------- 首页头部 ---------- */
 
 .site-header {
-  padding: 76px 0 36px;
+  padding: 84px 0 44px;
   border-bottom: 1px solid var(--border);
 }
 
 .site-header h1 {
   margin: 0;
-  font-size: 2.6rem;
+  font-size: 3rem;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.04em;
@@ -110,8 +110,8 @@ main { padding: 44px 0 72px; min-height: 50vh; }
   display: flex;
   align-items: center;
   gap: 16px;
-  margin: 0 0 22px;
-  font-size: 1.5rem;
+  margin: 0 0 24px;
+  font-size: 1.7rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--fg);
@@ -150,9 +150,9 @@ main { padding: 44px 0 72px; min-height: 50vh; }
   display: block;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px 20px;
-  margin-bottom: 14px;
+  border-radius: 14px;
+  padding: 26px 30px;
+  margin-bottom: 20px;
   box-shadow: var(--shadow);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
@@ -190,7 +190,7 @@ main { padding: 44px 0 72px; min-height: 50vh; }
 
 .entry-title {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -211,16 +211,16 @@ main { padding: 44px 0 72px; min-height: 50vh; }
 }
 
 .summary {
-  margin: 8px 0 0;
-  color: var(--muted);
-  font-size: 0.92rem;
+  margin: 10px 0 0;
+  color: var(--fg);
+  font-size: 1rem;
 }
 
 .preview {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.75;
+  font-size: 0.96rem;
+  line-height: 1.8;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
