@@ -1,0 +1,67 @@
+(function () {
+  'use strict';
+
+  var TIMELINE = document.getElementById('timeline');
+  var YEAR_SPAN = document.getElementById('year');
+
+  if (YEAR_SPAN) YEAR_SPAN.textContent = new Date().getFullYear();
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render(posts) {
+    if (!Array.isArray(posts) || posts.length === 0) {
+      TIMELINE.innerHTML = '<p class="empty">还没有文章。</p>';
+      return;
+    }
+
+    posts.sort(function (a, b) {
+      return String(b.date || '').localeCompare(String(a.date || ''));
+    });
+
+    var html = '';
+    var currentYear = null;
+
+    posts.forEach(function (post) {
+      var year = String(post.date || '').slice(0, 4) || '未分类';
+      if (year !== currentYear) {
+        if (currentYear !== null) html += '</div>';
+        currentYear = year;
+        html += '<h2 class="year">' + escapeHtml(year) + '</h2><div class="year-group">';
+      }
+
+      var title = escapeHtml(post.title || '无标题');
+      var date = escapeHtml(post.date || '');
+      var summary = post.summary ? '<p class="summary">' + escapeHtml(post.summary) + '</p>' : '';
+      var href = escapeHtml(post.file || '#');
+
+      html +=
+        '<article class="entry">' +
+          '<time class="entry-date">' + date + '</time>' +
+          '<div class="entry-body">' +
+            '<h3 class="entry-title"><a href="./' + href + '">' + title + '</a></h3>' +
+            summary +
+          '</div>' +
+        '</article>';
+    });
+
+    if (currentYear !== null) html += '</div>';
+    TIMELINE.innerHTML = html;
+  }
+
+  fetch('./posts.json')
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(render)
+    .catch(function (err) {
+      TIMELINE.innerHTML =
+        '<p class="empty">文章列表加载失败。如果你是用浏览器直接打开 index.html，' +
+        '请改用本地 HTTP 服务（例如 <code>python -m http.server</code>）访问。</p>';
+      console.error(err);
+    });
+})();
