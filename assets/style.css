@@ -248,6 +248,9 @@ code {
 /* ---------- 文章页 ---------- */
 
 .post-header {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
   padding: 60px 0 36px;
   border-bottom: 1px solid var(--border);
 }
@@ -294,15 +297,26 @@ code {
   border-radius: 999px;
 }
 
-.post-content { padding: 36px 0 64px; }
+.post-content {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 36px 0 64px;
+  font-size: 1.0625rem;      /* 17px */
+  line-height: 1.95;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
 
 .post-content h2 {
-  margin: 44px 0 14px;
+  margin: 48px 0 18px;
   padding-left: 16px;
   border-left: 4px solid var(--accent);
-  font-size: 1.4rem;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  font-size: 1.45rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
 }
 
 .post-content h3 {
@@ -310,18 +324,20 @@ code {
   font-size: 1.15rem;
 }
 
-.post-content p { margin: 0 0 18px; }
+.post-content p { margin: 0 0 30px; }
 
 .post-content .post-summary {
-  margin: 0 0 32px;
+  margin: 0 0 40px;
   padding: 18px 22px;
   background: var(--accent-soft);
   border-left: 4px solid var(--accent);
   border-radius: 0 8px 8px 0;
-  color: var(--fg);
-  font-size: 1.05rem;
-  font-style: italic;
+  color: var(--muted);
+  font-size: 1rem;
+  font-style: normal;
   line-height: 1.8;
+  letter-spacing: 0.01em;
+  text-align: left;
 }
 
 .post-content ul, .post-content ol {
