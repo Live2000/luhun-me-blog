@@ -6,12 +6,13 @@
     python new_post.py "文章标题" "一句话摘要"
     python new_post.py "文章标题"                # 摘要可省略
 
+文件名优先用英文标题生成 slug；没有可用英文时用日期时间命名。
 生成后打开 posts/ 下新生成的 HTML 文件，在 <div class="post-content"> 里写正文即可。
 """
 import json
 import re
 import sys
-from datetime import date
+from datetime import datetime
 from pathlib import Path
 
 try:
@@ -25,8 +26,23 @@ INDEX = ROOT / "posts.json"
 
 
 def slugify(text):
-    s = re.sub(r"[^\w\u4e00-\u9fff]+", "-", text, flags=re.UNICODE)
-    return s.strip("-").lower()[:40] or "post"
+    s = re.sub(r"[^a-z0-9]+", "-", text.strip().lower())
+    return s.strip("-")[:48]
+
+
+def build_filename(title, now):
+    slug = slugify(title)
+    if slug and not slug.isdigit():
+        base = f"{now:%Y-%m-%d}-{slug}"
+    else:
+        base = now.strftime("%Y-%m-%d-%H%M%S")
+
+    filename = base + ".html"
+    i = 2
+    while (POSTS_DIR / filename).exists():
+        filename = f"{base}-{i}.html"
+        i += 1
+    return filename
 
 
 def build_html(title, today, summary):
@@ -39,7 +55,7 @@ def build_html(title, today, summary):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} - 午后 My Blog</title>
+  <title>{title} - 午后</title>
   <meta name="description" content="{summary or title}">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -48,7 +64,7 @@ def build_html(title, today, summary):
     <header class="topbar">
       <a class="brand" href="../">
         <span class="brand-name">午后</span>
-        <span class="brand-sub">My Blog</span>
+        <span class="brand-mark" aria-hidden="true"></span>
       </a>
     </header>
 
@@ -77,7 +93,7 @@ def build_html(title, today, summary):
     </main>
 
     <footer class="site-footer">
-      <span>© {today[:4]} 午后 My Blog</span>
+      <span>© {today[:4]} 午后</span>
     </footer>
   </div>
 </body>
@@ -96,13 +112,9 @@ def main():
         sys.exit(1)
     summary = sys.argv[2].strip() if len(sys.argv) > 2 else ""
 
-    today = date.today().isoformat()
-    base = f"{today}-{slugify(title)}"
-    filename = base + ".html"
-    i = 2
-    while (POSTS_DIR / filename).exists():
-        filename = f"{base}-{i}.html"
-        i += 1
+    now = datetime.now()
+    today = now.date().isoformat()
+    filename = build_filename(title, now)
 
     (POSTS_DIR / filename).write_text(build_html(title, today, summary), encoding="utf-8")
 

@@ -56,10 +56,12 @@
     var href = escapeHtml(post.file || '#');
 
     return '<article class="entry">' +
-      '<time class="entry-date">' + date + '</time>' +
-      '<h3 class="entry-title"><a href="./' + href + '">' + title + '</a></h3>' +
-      summary +
-      '<p class="preview" data-file="' + href + '"></p>' +
+      '<a class="entry-link" href="./' + href + '">' +
+        '<time class="entry-date">' + date + '</time>' +
+        '<h3 class="entry-title">' + title + '</h3>' +
+        summary +
+        '<p class="preview" data-file="' + href + '"></p>' +
+      '</a>' +
     '</article>';
   }
 
