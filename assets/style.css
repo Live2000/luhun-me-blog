@@ -312,6 +312,18 @@ code {
 
 .post-content p { margin: 0 0 18px; }
 
+.post-content .post-summary {
+  margin: 0 0 32px;
+  padding: 18px 22px;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--fg);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.8;
+}
+
 .post-content ul, .post-content ol {
   margin: 0 0 18px;
   padding-left: 26px;
