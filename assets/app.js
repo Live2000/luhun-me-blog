@@ -49,6 +49,20 @@
     });
   }
 
+  function postMarkup(post) {
+    var title = escapeHtml(post.title || '无标题');
+    var date = escapeHtml(post.date || '');
+    var summary = post.summary ? '<p class="summary">' + escapeHtml(post.summary) + '</p>' : '';
+    var href = escapeHtml(post.file || '#');
+
+    return '<article class="entry">' +
+      '<time class="entry-date">' + date + '</time>' +
+      '<h3 class="entry-title"><a href="./' + href + '">' + title + '</a></h3>' +
+      summary +
+      '<p class="preview" data-file="' + href + '"></p>' +
+    '</article>';
+  }
+
   function render(posts) {
     if (!Array.isArray(posts) || posts.length === 0) {
       TIMELINE.innerHTML = '<p class="empty">还没有文章。</p>';
@@ -72,40 +86,35 @@
       return byDate !== 0 ? byDate : b._order - a._order;
     });
 
-    var html = '';
-    var currentPeriod = null;
-
+    var groups = [];
     visible.forEach(function (post) {
       var rawDate = String(post.date || '');
       var year = rawDate.slice(0, 4);
       var month = rawDate.slice(5, 7);
-      var period = year && month ? year + '-' + month : '未分类';
-      if (period !== currentPeriod) {
-        if (currentPeriod !== null) html += '</div>';
-        currentPeriod = period;
-        var label = year && month
-          ? Number(year) + ' 年 ' + Number(month) + ' 月'
-          : '未分类';
-        html += '<h2 class="year">' + escapeHtml(label) + '</h2><div class="year-group">';
+      var key = year && month ? year + '-' + month : '未分类';
+      var group = groups[groups.length - 1];
+
+      if (!group || group.key !== key) {
+        group = { key: key, year: year, month: month, posts: [] };
+        groups.push(group);
       }
-
-      var title = escapeHtml(post.title || '无标题');
-      var date = escapeHtml(post.date || '');
-      var summary = post.summary ? '<p class="summary">' + escapeHtml(post.summary) + '</p>' : '';
-      var href = escapeHtml(post.file || '#');
-
-      html +=
-        '<article class="entry">' +
-          '<time class="entry-date">' + date + '</time>' +
-          '<div class="entry-body">' +
-            '<h3 class="entry-title"><a href="./' + href + '">' + title + '</a></h3>' +
-            summary +
-            '<p class="preview" data-file="' + href + '"></p>' +
-          '</div>' +
-        '</article>';
+      group.posts.push(post);
     });
 
-    if (currentPeriod !== null) html += '</div>';
+    var html = groups.map(function (group) {
+      var label = group.year && group.month
+        ? Number(group.year) + ' 年 ' + Number(group.month) + ' 月'
+        : '未分类';
+
+      return '<section class="month-group">' +
+        '<div class="month-head">' +
+          '<h2 class="month-title">' + escapeHtml(label) + '</h2>' +
+          '<span class="month-count">' + group.posts.length + ' 篇</span>' +
+        '</div>' +
+        '<div class="entries">' + group.posts.map(postMarkup).join('') + '</div>' +
+      '</section>';
+    }).join('');
+
     TIMELINE.innerHTML = html;
     loadPreviews();
   }

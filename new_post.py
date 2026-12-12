@@ -6,7 +6,7 @@
     python new_post.py "文章标题" "一句话摘要"
     python new_post.py "文章标题"                # 摘要可省略
 
-生成后打开 posts/ 下新生成的 HTML 文件，在 <main class="post-content"> 里写正文即可。
+生成后打开 posts/ 下新生成的 HTML 文件，在 <div class="post-content"> 里写正文即可。
 """
 import json
 import re
@@ -31,7 +31,8 @@ def slugify(text):
 
 def build_html(title, today, summary):
     summary_html = (
-        '<p class="post-summary">{}</p>\n'.format(summary) if summary else ""
+        '            <p class="post-summary">{}</p>\n'.format(summary)
+        if summary else ""
     )
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -44,22 +45,36 @@ def build_html(title, today, summary):
 </head>
 <body>
   <div class="container">
-    <article class="post-card">
-      <header class="post-header">
-        <a class="back-link" href="../">← 返回首页</a>
-        <h1>{title}</h1>
-        <p class="post-date">{today}</p>
-      </header>
+    <header class="topbar">
+      <a class="brand" href="../">
+        <span class="brand-name">午后</span>
+        <span class="brand-sub">My Blog</span>
+      </a>
+    </header>
 
-      <main class="post-content">
-{summary_html}        <!-- 在这里写正文：直接用 <p>、<h2>、<ul> 等 HTML 标签 -->
-        <p>开始写吧。</p>
-      </main>
+    <main class="article-main">
+      <div class="article-layout">
+        <aside class="article-meta">
+          <a class="back-link" href="../">← 全部文章</a>
+          <time class="post-date" datetime="{today}">{today}</time>
+        </aside>
 
-      <div class="comments" id="comments">
-        <!-- 评论预留区：以后接 Twikoo 时启用 -->
+        <article class="article-body">
+          <header class="post-header">
+            <h1>{title}</h1>
+          </header>
+
+          <div class="post-content">
+{summary_html}            <!-- 在这里写正文：直接用 <p>、<h2>、<ul> 等 HTML 标签 -->
+            <p>开始写吧。</p>
+          </div>
+
+          <div class="comments" id="comments">
+            <!-- 评论预留区：以后接 Twikoo 时启用 -->
+          </div>
+        </article>
       </div>
-    </article>
+    </main>
 
     <footer class="site-footer">
       <span>© {today[:4]} 午后 My Blog</span>
@@ -101,7 +116,7 @@ def main():
 
     print(f"已创建：posts/{filename}")
     print("已更新：posts.json")
-    print("下一步：打开该文件，在 <main class=\"post-content\"> 里写正文。")
+    print("下一步：打开该文件，在 <div class=\"post-content\"> 里写正文。")
 
 
 if __name__ == "__main__":

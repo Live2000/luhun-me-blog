@@ -4,17 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>午后 My Blog</title>
-  <meta name="description" content="我的个人博客">
+  <meta name="description" content="午后 My Blog，一些记录和思考。">
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
   <div class="container">
-    <header class="site-header">
-      <h1><a href="./">午后 My Blog</a></h1>
-      <p class="subtitle">一些记录和思考</p>
-      <nav class="site-nav" aria-label="文章导航">
-        <a class="nav-pill is-active" href="#timeline" id="all-posts">全部文章</a>
-        <label class="nav-filter">
+    <header class="topbar">
+      <a class="brand" href="./">
+        <span class="brand-name">午后</span>
+        <span class="brand-sub">My Blog</span>
+      </a>
+      <nav class="topnav" aria-label="文章导航">
+        <a class="nav-link is-active" href="#timeline" id="all-posts">全部文章</a>
+        <label class="month-filter">
           <span>按时间</span>
           <select id="month-filter" aria-label="按月份筛选文章">
             <option value="">全部时间</option>
@@ -24,7 +26,7 @@
     </header>
 
     <main id="main">
-      <section id="timeline" aria-label="文章时间线">
+      <section id="timeline" class="timeline" aria-label="文章时间线">
         <p class="loading">正在加载文章列表…</p>
       </section>
     </main>
