@@ -3,7 +3,6 @@
 
   var TIMELINE = document.getElementById('timeline');
   var YEAR_SPAN = document.getElementById('year');
-  var TOPBAR_META = document.getElementById('topbar-meta');
 
   if (YEAR_SPAN) YEAR_SPAN.textContent = new Date().getFullYear();
 
@@ -63,9 +62,9 @@
 
     var html = groups.map(function (group) {
       var head = group.year && group.month
-        ? '<span class="month-num">' + escapeHtml(group.year) + '</span>' +
-          '<span class="month-meta">' + Number(group.month) + ' 月 · ' + group.posts.length + ' 篇</span>'
-        : '<span class="month-num">未分类</span>';
+        ? '<span>' + Number(group.year) + ' 年 ' + Number(group.month) + ' 月</span>' +
+          '<span class="month-count">' + group.posts.length + ' 篇</span>'
+        : '<span>未分类</span>';
 
       return '<section class="month-group">' +
         '<div class="month-head">' +
@@ -76,12 +75,6 @@
     }).join('');
 
     TIMELINE.innerHTML = html;
-
-    if (TOPBAR_META) {
-      var newest = String(visible[0].date || '').slice(0, 4);
-      TOPBAR_META.textContent = (newest ? newest + ' · ' : '') + visible.length + ' 篇';
-    }
-
     loadPreviews();
   }
 

@@ -47,7 +47,7 @@ def build_filename(title, now):
 
 def build_html(title, today, summary):
     summary_html = (
-        '            <p class="post-summary">{}</p>\n'.format(summary)
+        '          <p class="post-summary">{}</p>\n'.format(summary)
         if summary else ""
     )
     return f"""<!DOCTYPE html>
@@ -72,27 +72,25 @@ def build_html(title, today, summary):
     </header>
 
     <main class="article-main">
-      <div class="article-layout">
-        <aside class="article-meta">
+      <article class="article-body">
+        <div class="article-meta">
           <a class="back-link" href="../">← 全部文章</a>
           <time class="post-date" datetime="{today}">{today}</time>
-        </aside>
+        </div>
 
-        <article class="article-body">
-          <header class="post-header">
-            <h1>{title}</h1>
-          </header>
+        <header class="post-header">
+          <h1>{title}</h1>
+        </header>
 
-          <div class="post-content">
-{summary_html}            <!-- 在这里写正文：直接用 <p>、<h2>、<ul> 等 HTML 标签 -->
-            <p>开始写吧。</p>
-          </div>
+        <div class="post-content">
+{summary_html}          <!-- 在这里写正文：直接用 <p>、<h2>、<ul> 等 HTML 标签 -->
+          <p>开始写吧。</p>
+        </div>
 
-          <div class="comments" id="comments">
-            <!-- 评论预留区：以后接 Twikoo 时启用 -->
-          </div>
-        </article>
-      </div>
+        <div class="comments" id="comments">
+          <!-- 评论预留区：以后接 Twikoo 时启用 -->
+        </div>
+      </article>
     </main>
 
     <footer class="site-footer">
