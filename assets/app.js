@@ -3,6 +3,7 @@
 
   var TIMELINE = document.getElementById('timeline');
   var YEAR_SPAN = document.getElementById('year');
+  var TOPBAR_META = document.getElementById('topbar-meta');
 
   if (YEAR_SPAN) YEAR_SPAN.textContent = new Date().getFullYear();
 
@@ -15,8 +16,10 @@
   function postMarkup(post) {
     var title = escapeHtml(post.title || '无标题');
     var date = escapeHtml(post.date || '');
-    var summary = post.summary ? '<p class="summary">' + escapeHtml(post.summary) + '</p>' : '';
     var href = escapeHtml(post.file || '#');
+    var excerpt = post.summary
+      ? '<p class="summary">' + escapeHtml(post.summary) + '</p>'
+      : '<p class="preview" data-file="' + href + '"></p>';
 
     return '<article class="entry">' +
       '<a class="entry-link" href="./' + href + '">' +
@@ -24,8 +27,7 @@
           '<h3 class="entry-title">' + title + '</h3>' +
           '<time class="entry-date">' + date + '</time>' +
         '</div>' +
-        summary +
-        '<p class="preview" data-file="' + href + '"></p>' +
+        excerpt +
       '</a>' +
     '</article>';
   }
@@ -60,20 +62,26 @@
     });
 
     var html = groups.map(function (group) {
-      var label = group.year && group.month
-        ? Number(group.year) + ' 年 ' + Number(group.month) + ' 月'
-        : '未分类';
+      var head = group.year && group.month
+        ? '<span class="month-num">' + escapeHtml(group.year) + '</span>' +
+          '<span class="month-meta">' + Number(group.month) + ' 月 · ' + group.posts.length + ' 篇</span>'
+        : '<span class="month-num">未分类</span>';
 
       return '<section class="month-group">' +
         '<div class="month-head">' +
-          '<h2 class="month-title">' + escapeHtml(label) + '</h2>' +
-          '<span class="month-count">' + group.posts.length + ' 篇</span>' +
+          '<h2 class="month-title">' + head + '</h2>' +
         '</div>' +
         '<div class="entries">' + group.posts.map(postMarkup).join('') + '</div>' +
       '</section>';
     }).join('');
 
     TIMELINE.innerHTML = html;
+
+    if (TOPBAR_META) {
+      var newest = String(visible[0].date || '').slice(0, 4);
+      TOPBAR_META.textContent = (newest ? newest + ' · ' : '') + visible.length + ' 篇';
+    }
+
     loadPreviews();
   }
 
