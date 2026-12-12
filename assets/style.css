@@ -216,6 +216,18 @@ main { padding: 44px 0 72px; min-height: 50vh; }
   font-size: 0.92rem;
 }
 
+.preview {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .loading, .empty { color: var(--muted); padding: 24px 0; }
 
 code {

@@ -46,12 +46,34 @@
           '<div class="entry-body">' +
             '<h3 class="entry-title"><a href="./' + href + '">' + title + '</a></h3>' +
             summary +
+            '<p class="preview" data-file="' + href + '"></p>' +
           '</div>' +
         '</article>';
     });
 
     if (currentYear !== null) html += '</div>';
     TIMELINE.innerHTML = html;
+    loadPreviews();
+  }
+
+  function loadPreviews() {
+    var nodes = TIMELINE.querySelectorAll('.preview');
+    Array.prototype.forEach.call(nodes, function (el) {
+      var file = el.getAttribute('data-file');
+      if (!file) return;
+      fetch('./' + file)
+        .then(function (res) { return res.text(); })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          var content = doc.querySelector('.post-content');
+          if (!content) return;
+          var dup = content.querySelector('.post-summary');
+          if (dup) dup.parentNode.removeChild(dup);
+          var text = (content.textContent || '').replace(/\s+/g, ' ').trim();
+          el.textContent = text.slice(0, 200) + (text.length > 200 ? '…' : '');
+        })
+        .catch(function () { el.textContent = ''; });
+    });
   }
 
   fetch('./posts.json')
